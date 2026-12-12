@@ -12,6 +12,8 @@ from conciliador.parsing import parse_valor_brl
         ("R$ 89,90", Decimal("89.90")),
         ("0,99", Decimal("0.99")),
         ("1.000.000,00", Decimal("1000000.00")),
+        (" 12,50 ", Decimal("12.50")),
+        ("-5,00", Decimal("-5.00"))
     ],
 )
 def test_parse_valor_brl(texto, esperado):
