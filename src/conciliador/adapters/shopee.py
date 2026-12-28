@@ -24,7 +24,7 @@ from pathlib import Path
 from datetime import datetime, UTC
 
 from conciliador.models import Canal, Pedido, Status
-from conciliador.parsing import parse_valor_brl
+from decimal import Decimal
 
 MAPA_STATUS = {
     "COMPLETED": Status.PAGO,
@@ -48,7 +48,7 @@ def ler(caminho: Path) -> list[Pedido]:
                     id_externo=linha["order_sn"].strip(),
                     data=datetime.fromtimestamp(linha["create_time"], tz=UTC),
                     cliente=linha["buyer_username"].strip(),
-                    valor=linha["total_amount"],
+                    valor=Decimal(linha["total_amount"]),
                     status=MAPA_STATUS[status_texto],
                 )
             )
