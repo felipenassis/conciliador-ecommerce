@@ -7,8 +7,6 @@ import pytest
 from conciliador.adapters import shopee
 from conciliador.models import Canal, Status
 
-pytestmark = pytest.mark.skip(reason="Etapa 2 — remova esta linha quando começar")
-
 
 def _pedido(**campos):
     base = {
